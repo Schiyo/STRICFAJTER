@@ -1,0 +1,17 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://MatchManager.gd" id="manager"]
+
+[node name="MatchManager" type="Node"]
+script = ExtResource("manager")
+
+[node name="RoundClock" type="Timer" parent="."]
+wait_time = 120.0
+one_shot = true
+
+[node name="RoundBreak" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="timeout" from="RoundClock" to="." method="_on_round_clock_timeout"]
+[connection signal="timeout" from="RoundBreak" to="." method="_on_round_break_timeout"]
