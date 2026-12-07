@@ -1,0 +1,148 @@
+[gd_scene load_steps=48 format=3]
+
+[ext_resource type="AudioStream" path="res://Audio/Sounds/SwordSlash1.mp3" id="attack_sound_1"]
+[ext_resource type="AudioStream" path="res://Audio/Sounds/SwordSlash2.mp3" id="attack_sound_2"]
+[ext_resource type="Script" path="res://Stage1/FighterCore.gd" id="core"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_00.png" id="Idle_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_01.png" id="Idle_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_02.png" id="Idle_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_03.png" id="Idle_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_04.png" id="Idle_04"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_05.png" id="Idle_05"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_06.png" id="Idle_06"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Idle_07.png" id="Idle_07"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_00.png" id="Sprint_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_01.png" id="Sprint_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_02.png" id="Sprint_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_03.png" id="Sprint_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_04.png" id="Sprint_04"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_05.png" id="Sprint_05"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_06.png" id="Sprint_06"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Sprint_07.png" id="Sprint_07"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_00.png" id="Attack1_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_01.png" id="Attack1_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_02.png" id="Attack1_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_03.png" id="Attack1_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_04.png" id="Attack1_04"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack1_05.png" id="Attack1_05"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_00.png" id="Attack2_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_01.png" id="Attack2_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_02.png" id="Attack2_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_03.png" id="Attack2_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_04.png" id="Attack2_04"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Attack2_05.png" id="Attack2_05"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Fall_00.png" id="Fall_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Fall_01.png" id="Fall_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Fall_02.png" id="Fall_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Hitstun_00.png" id="Hitstun_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Hitstun_01.png" id="Hitstun_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Hitstun_02.png" id="Hitstun_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Hitstun_03.png" id="Hitstun_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Kd_00.png" id="Kd_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Kd_01.png" id="Kd_01"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Kd_02.png" id="Kd_02"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Kd_03.png" id="Kd_03"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Down_00.png" id="Down_00"]
+[ext_resource type="Texture2D" path="res://Player/Slysax/Down_01.png" id="Down_01"]
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("Idle_00")} , {"duration": 1.0, "texture": ExtResource("Idle_01")} , {"duration": 1.0, "texture": ExtResource("Idle_02")} , {"duration": 1.0, "texture": ExtResource("Idle_03")} , {"duration": 1.0, "texture": ExtResource("Idle_04")} , {"duration": 1.0, "texture": ExtResource("Idle_05")} , {"duration": 1.0, "texture": ExtResource("Idle_06")} , {"duration": 1.0, "texture": ExtResource("Idle_07")} ],
+"loop": true,
+"name": &"Idle",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Sprint_00")} , {"duration": 1.0, "texture": ExtResource("Sprint_01")} , {"duration": 1.0, "texture": ExtResource("Sprint_02")} , {"duration": 1.0, "texture": ExtResource("Sprint_03")} , {"duration": 1.0, "texture": ExtResource("Sprint_04")} , {"duration": 1.0, "texture": ExtResource("Sprint_05")} , {"duration": 1.0, "texture": ExtResource("Sprint_06")} , {"duration": 1.0, "texture": ExtResource("Sprint_07")} ],
+"loop": true,
+"name": &"Walk",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Attack1_00")} , {"duration": 1.0, "texture": ExtResource("Attack1_01")} , {"duration": 1.0, "texture": ExtResource("Attack1_02")} , {"duration": 1.0, "texture": ExtResource("Attack1_03")} , {"duration": 1.0, "texture": ExtResource("Attack1_04")} , {"duration": 1.0, "texture": ExtResource("Attack1_05")} ],
+"loop": false,
+"name": &"Punch",
+"speed": 11.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Attack2_00")} , {"duration": 1.0, "texture": ExtResource("Attack2_01")} , {"duration": 1.0, "texture": ExtResource("Attack2_02")} , {"duration": 1.0, "texture": ExtResource("Attack2_03")} , {"duration": 1.0, "texture": ExtResource("Attack2_04")} , {"duration": 1.0, "texture": ExtResource("Attack2_05")} ],
+"loop": false,
+"name": &"Kick",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Fall_00")} ],
+"loop": true,
+"name": &"Jump",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Fall_00")} , {"duration": 1.0, "texture": ExtResource("Fall_01")} , {"duration": 1.0, "texture": ExtResource("Fall_02")} ],
+"loop": true,
+"name": &"Fall",
+"speed": 7.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Hitstun_00")} , {"duration": 1.0, "texture": ExtResource("Hitstun_01")} , {"duration": 1.0, "texture": ExtResource("Hitstun_02")} , {"duration": 1.0, "texture": ExtResource("Hitstun_03")} ],
+"loop": false,
+"name": &"Hurt",
+"speed": 12.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("Kd_00")} , {"duration": 1.0, "texture": ExtResource("Kd_01")} , {"duration": 1.0, "texture": ExtResource("Kd_02")} , {"duration": 1.0, "texture": ExtResource("Kd_03")} , {"duration": 1.0, "texture": ExtResource("Down_00")} , {"duration": 1.0, "texture": ExtResource("Down_01")} ],
+"loop": false,
+"name": &"Death",
+"speed": 9.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="Body"]
+radius = 13.0
+height = 50.0
+
+[sub_resource type="RectangleShape2D" id="Strike"]
+size = Vector2(34, 32)
+
+[node name="Slysax" type="CharacterBody2D" groups=["Fighters"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("core")
+speed = 195.0
+punch_active_frame = 2
+kick_active_frame = 2
+hitbox_distance = 43.0
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -65)
+scale = Vector2(0.65, 0.65)
+sprite_frames = SubResource("Frames")
+animation = &"Idle"
+
+[node name="Collision" type="CollisionShape2D" parent="."]
+position = Vector2(0, -25)
+shape = SubResource("Body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="HurtShape" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -25)
+shape = SubResource("Body")
+
+[node name="Hitbox" type="Area2D" parent="."]
+position = Vector2(43, -30)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="StrikeShape" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("Strike")
+
+[node name="Attack1Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("attack_sound_1")
+volume_db = 2.0
+max_polyphony = 2
+bus = &"SFX"
+
+[node name="Attack2Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("attack_sound_2")
+volume_db = 2.0
+max_polyphony = 2
+bus = &"SFX"
+
+[connection signal="animation_finished" from="Sprite" to="." method="_on_animation_finished"]
