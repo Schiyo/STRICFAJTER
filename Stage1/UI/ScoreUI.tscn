@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://osqbwyeaawkj"]
+
+[ext_resource type="Script" uid="uid://c225l61xcalcq" path="res://Stage1/UI/ScoreUI.gd" id="4_7eaip"]
+[ext_resource type="Theme" uid="uid://dreetjq5rwfhi" path="res://Stage1/UI/GameTheme.tres" id="theme"]
+
+[node name="ScoreUI" type="CanvasLayer" unique_id=1702443308]
+layer = 10
+script = ExtResource("4_7eaip")
+
+[node name="HUD" type="Control" parent="." unique_id=1413829731]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="P1Name" type="Label" parent="HUD" unique_id=1629220819]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.02
+anchor_right = 0.36
+anchor_bottom = 0.055
+theme_override_font_sizes/font_size = 18
+text = "PLAYER 1"
+
+[node name="P1Health" type="ProgressBar" parent="HUD" unique_id=1404374506]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.06
+anchor_right = 0.36
+anchor_bottom = 0.085
+offset_left = -3.5999985
+offset_top = 2.7999992
+offset_right = -3.600006
+offset_bottom = 2.7999992
+value = 100.0
+show_percentage = false
+
+[node name="P2Name" type="Label" parent="HUD" unique_id=1805783189]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.64
+anchor_top = 0.02
+anchor_right = 0.93
+anchor_bottom = 0.055
+theme_override_font_sizes/font_size = 18
+text = "PLAYER 2"
+horizontal_alignment = 2
+
+[node name="P2Health" type="ProgressBar" parent="HUD" unique_id=863857]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.64
+anchor_top = 0.06
+anchor_right = 0.93
+anchor_bottom = 0.085
+value = 100.0
+show_percentage = false
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1138318603]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44
+anchor_top = 0.018
+anchor_right = 0.56
+anchor_bottom = 0.06
+theme_override_font_sizes/font_size = 24
+text = "0 - 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=1487665688]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.44
+anchor_top = 0.06
+anchor_right = 0.56
+anchor_bottom = 0.105
+theme_override_font_sizes/font_size = 26
+text = "120"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RoundLabel" type="Label" parent="HUD" unique_id=1082102860]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.31
+anchor_right = 0.85
+anchor_bottom = 0.46
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 48
+text = "ROUND 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultOverlay" type="ColorRect" parent="HUD" unique_id=788453872]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.75)
+
+[node name="Winner" type="Label" parent="HUD/ResultOverlay" unique_id=260350441]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2
+anchor_top = 0.35
+anchor_right = 0.8
+anchor_bottom = 0.47
+theme_override_font_sizes/font_size = 36
+text = "PLAYER 1 WINS!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Rematch" type="Button" parent="HUD/ResultOverlay" unique_id=1743964949]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38
+anchor_top = 0.52
+anchor_right = 0.62
+anchor_bottom = 0.6
+text = "REMATCH"
+
+[node name="MainMenu" type="Button" parent="HUD/ResultOverlay" unique_id=46951480]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38
+anchor_top = 0.63
+anchor_right = 0.62
+anchor_bottom = 0.71
+text = "MAIN MENU"
+
+[node name="RoundLabelTimer" type="Timer" parent="." unique_id=964655811]
+wait_time = 1.4
+one_shot = true
+autostart = true
+
+[connection signal="pressed" from="HUD/ResultOverlay/Rematch" to="." method="_rematch"]
+[connection signal="pressed" from="HUD/ResultOverlay/MainMenu" to="." method="_main_menu"]
+[connection signal="timeout" from="RoundLabelTimer" to="." method="_on_round_label_timeout"]

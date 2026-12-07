@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://5idq3j2bf8vr"]
+
+[ext_resource type="Script" uid="uid://d3rgmswurhheh" path="res://Stage1/Arena.gd" id="1"]
+[ext_resource type="PackedScene" path="res://Stage1/Maps/BrawlStreet.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Stage1/Maps/Forest.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Stage1/CPU/CPUController.tscn" id="cpu"]
+[ext_resource type="PackedScene" path="res://Stage1/UI/PauseMenu.tscn" id="pause"]
+[ext_resource type="Resource" uid="uid://cjlegbq4vp0c7" path="res://Stage1/FighterRoster.tres" id="roster"]
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(448, 64)
+
+[sub_resource type="RectangleShape2D" id="WallShape"]
+size = Vector2(8, 400)
+
+[node name="Arena" type="Node2D" unique_id=858646082]
+process_physics_priority = 10
+script = ExtResource("1")
+roster = ExtResource("roster")
+alternate_maps = Array[PackedScene]([ExtResource("3")])
+cpu_controller_scene = ExtResource("cpu")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1727528929]
+position = Vector2(0, -9)
+zoom = Vector2(3.5, 3.5)
+
+[node name="Map" parent="." unique_id=1268575933 instance=ExtResource("2")]
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1043118634]
+position = Vector2(0, 96)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1634555603]
+shape = SubResource("FloorShape")
+
+[node name="SpawnP1" type="Marker2D" parent="." unique_id=457881514]
+position = Vector2(-68, 0)
+
+[node name="SpawnP2" type="Marker2D" parent="." unique_id=1784089463]
+position = Vector2(68, 0)
+
+[node name="LeftWall" type="StaticBody2D" parent="." unique_id=165077145]
+position = Vector2(-180, -100)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall" unique_id=273936411]
+shape = SubResource("WallShape")
+
+[node name="RightWall" type="StaticBody2D" parent="." unique_id=1270315634]
+position = Vector2(180, -100)
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall" unique_id=1492611699]
+shape = SubResource("WallShape")
+
+[node name="PauseMenu" parent="." unique_id=1734221314 instance=ExtResource("pause")]

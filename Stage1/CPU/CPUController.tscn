@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://Stage1/CPU/CPUController.gd" id="controller"]
+[ext_resource type="Script" path="res://Stage1/CPU/CPUProfile.gd" id="profile"]
+
+[sub_resource type="Resource" id="Easy"]
+resource_name = "Easy"
+script = ExtResource("profile")
+reaction_time = 0.8
+aggression = 0.3
+jump_chance = 0.05
+retreat_chance = 0.1
+
+[sub_resource type="Resource" id="Normal"]
+resource_name = "Normal"
+script = ExtResource("profile")
+reaction_time = 0.4
+aggression = 0.6
+jump_chance = 0.2
+retreat_chance = 0.2
+
+[sub_resource type="Resource" id="Hard"]
+resource_name = "Hard"
+script = ExtResource("profile")
+reaction_time = 0.15
+aggression = 0.85
+jump_chance = 0.45
+retreat_chance = 0.35
+
+[node name="CPUController" type="Node"]
+process_physics_priority = -10
+script = ExtResource("controller")
+difficulties = Array[ExtResource("profile")]([SubResource("Easy"), SubResource("Normal"), SubResource("Hard")])
+
+[node name="DecisionTimer" type="Timer" parent="."]
+process_callback = 0
+one_shot = true
+
+[connection signal="timeout" from="DecisionTimer" to="." method="_on_decision_timer_timeout"]

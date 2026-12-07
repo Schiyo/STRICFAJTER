@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://Stage1/Maps/BrawlStreetBackground.png" id="1"]
+[ext_resource type="Texture2D" path="res://Stage1/Maps/BrawlStreetGround.png" id="2"]
+
+[node name="BrawlStreet" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -2
+position = Vector2(-224, -112)
+scale = Vector2(1, 1)
+centered = false
+texture = ExtResource("1")
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture_filter = 1
+z_index = -1
+position = Vector2(-224, 64)
+scale = Vector2(1, 1)
+centered = false
+texture = ExtResource("2")

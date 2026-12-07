@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="FighterRoster" format=3 uid="uid://cjlegbq4vp0c7"]
+
+[ext_resource type="PackedScene" uid="uid://dbpxxtn8mon0a" path="res://Player/Amanda/Amanda.tscn" id="amanda"]
+[ext_resource type="Texture2D" uid="uid://qsuhqyap2b5u" path="res://Stage1/CharacterSelectAssets/fighter_preview.png" id="amanda_preview"]
+[ext_resource type="Script" uid="uid://c22xsu5xwfsm" path="res://Stage1/FighterChoice.gd" id="choice"]
+[ext_resource type="PackedScene" path="res://Player/MartialHero/MartialHero.tscn" id="hero"]
+[ext_resource type="Texture2D" uid="uid://bkmhmoc2n32u4" path="res://Stage1/CharacterSelectAssets/hero_preview.png" id="hero_preview"]
+[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://Player/Miha/Miha.tscn" id="miha"]
+[ext_resource type="Texture2D" uid="uid://c44qf240f1fuu" path="res://Stage1/CharacterSelectAssets/punk_preview.png" id="miha_preview"]
+[ext_resource type="Script" uid="uid://bjq7buqysnoyi" path="res://Stage1/FighterRoster.gd" id="roster"]
+[ext_resource type="PackedScene" path="res://Player/Slysax/Slysax.tscn" id="slysax"]
+[ext_resource type="Texture2D" uid="uid://77e3hwwnhhyl" path="res://Stage1/CharacterSelectAssets/slysax_preview.png" id="slysax_preview"]
+
+[sub_resource type="Resource" id="Amanda"]
+script = ExtResource("choice")
+display_name = "Amanda"
+fighter_scene = ExtResource("amanda")
+preview = ExtResource("amanda_preview")
+
+[sub_resource type="Resource" id="Miha"]
+script = ExtResource("choice")
+display_name = "Miha"
+fighter_scene = ExtResource("miha")
+preview = ExtResource("miha_preview")
+faces_right = false
+spawn_y_offset = 10.0
+
+[sub_resource type="Resource" id="Hero"]
+script = ExtResource("choice")
+display_name = "Martial Hero"
+fighter_scene = ExtResource("hero")
+preview = ExtResource("hero_preview")
+
+[sub_resource type="Resource" id="Slysax"]
+script = ExtResource("choice")
+display_name = "Slysax"
+fighter_scene = ExtResource("slysax")
+preview = ExtResource("slysax_preview")
+
+[resource]
+script = ExtResource("roster")
+fighters = Array[ExtResource("choice")]([SubResource("Amanda"), SubResource("Miha"), SubResource("Hero"), SubResource("Slysax")])

@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Stage1/UI/PauseMenu.gd" id="script"]
+[ext_resource type="Theme" path="res://Stage1/UI/GameTheme.tres" id="theme"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("script")
+
+[node name="Overlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+theme = ExtResource("theme")
+
+[node name="Center" type="CenterContainer" parent="Overlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+
+[node name="Options" type="VBoxContainer" parent="Overlay/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Overlay/Center/Panel/Options"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="Resume" type="Button" parent="Overlay/Center/Panel/Options"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "RESUME"
+
+[node name="MainMenu" type="Button" parent="Overlay/Center/Panel/Options"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "MAIN MENU"
+
+[connection signal="pressed" from="Overlay/Center/Panel/Options/Resume" to="." method="_resume"]
+[connection signal="pressed" from="Overlay/Center/Panel/Options/MainMenu" to="." method="_main_menu"]
